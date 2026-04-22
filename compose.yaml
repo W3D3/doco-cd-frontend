@@ -1,0 +1,10 @@
+services:
+  doco-cd-frontend:
+    image: ghcr.io/w3d3/doco-cd-frontend:latest
+    container_name: doco-cd-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DOCO_CD_URL: ${DOCO_CD_URL:-http://doco-cd:8080}
+      DOCO_CD_API_KEY: ${DOCO_CD_API_KEY}
